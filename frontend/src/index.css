@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-width: 240px;
+    --sidebar-collapsed: 72px;
+    --header-height: 64px;
+
+    --ashwini-bg:        #050D18;
+    --ashwini-surface:   #0A1929;
+    --ashwini-card:      #0F2035;
+    --ashwini-border:    #1B3A5C;
+    --ashwini-border-light: #2A5280;
+    --ashwini-primary:   #00C9A7;
+    --ashwini-primary-dark: #009E84;
+    --ashwini-secondary: #3D9CF5;
+    --ashwini-warning:   #F59E0B;
+    --ashwini-danger:    #EF4444;
+    --ashwini-success:   #10B981;
+    --ashwini-text:      #E2EEF9;
+    --ashwini-muted:     #7BA7C8;
+    --ashwini-subtle:    #4A6B8A;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    color: var(--ashwini-text);
+    background-color: var(--ashwini-bg);
+    font-family: Inter, system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-ashwini-surface; }
+  ::-webkit-scrollbar-thumb { @apply bg-ashwini-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ashwini-primary; }
+}
+
+@layer components {
+  /* Card */
+  .ashwini-card {
+    @apply bg-ashwini-card border border-ashwini-border rounded-xl p-5 shadow-card;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-ashwini-primary text-ashwini-bg font-semibold px-5 py-2.5 rounded-lg
+           hover:bg-ashwini-primary-dark transition-colors duration-200 disabled:opacity-50
+           disabled:cursor-not-allowed flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-ashwini-surface border border-ashwini-border text-ashwini-text px-5 py-2.5
+           rounded-lg hover:border-ashwini-primary hover:text-ashwini-primary transition-colors
+           duration-200 flex items-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-2 rounded-lg
+           hover:bg-red-500/20 transition-colors duration-200 flex items-center gap-2;
+  }
+
+  /* Badge */
+  .badge-low    { @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-medium { @apply bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-high   { @apply bg-red-500/15 text-red-400 border border-red-500/30 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+
+  /* Input */
+  .ashwini-input {
+    @apply w-full bg-ashwini-surface border border-ashwini-border rounded-lg px-4 py-3
+           text-ashwini-text placeholder-ashwini-subtle focus:outline-none focus:border-ashwini-primary
+           focus:ring-1 focus:ring-ashwini-primary focus:ring-opacity-30 transition-colors duration-200;
+  }
+  .ashwini-textarea {
+    @apply ashwini-input resize-none min-h-[120px];
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-ashwini-subtle mb-3;
+  }
+
+  /* Divider */
+  .divider { @apply border-t border-ashwini-border my-5; }
+
+  /* Alert variants */
+  .alert-high   { @apply bg-red-500/10 border-l-4 border-red-500 p-4 rounded-r-lg; }
+  .alert-medium { @apply bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-lg; }
+  .alert-low    { @apply bg-emerald-500/10 border-l-4 border-emerald-500 p-4 rounded-r-lg; }
+}
+
+/* ECG animation for header */
+.ecg-line {
+  stroke-dasharray: 1000;
+  animation: ecgMove 4s linear infinite;
+}
+
+/* Light mode overrides */
+html.light {
+  --ashwini-bg:        #F0F4F8;
+  --ashwini-surface:   #FFFFFF;
+  --ashwini-card:      #F8FAFC;
+  --ashwini-border:    #CBD5E1;
+  --ashwini-border-light: #94A3B8;
+  --ashwini-primary:   #0F766E;
+  --ashwini-primary-dark: #115E59;
+  --ashwini-secondary: #2563EB;
+  --ashwini-warning:   #D97706;
+  --ashwini-danger:    #B91C1C;
+  --ashwini-success:   #047857;
+  --ashwini-text:      #0F172A;
+  --ashwini-muted:     #475569;
+  --ashwini-subtle:    #64748B;
+}
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #0F2035 25%, #1B3A5C 50%, #0F2035 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 8px;
+}
+
+/* Page transition */
+.page-enter { animation: slideUp 0.25s ease-out; }
